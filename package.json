@@ -1,0 +1,159 @@
+{
+  "name": "promptfix",
+  "displayName": "PromptFix",
+  "description": "Turn unclear prompts into clear AI instructions for better results with AI",
+  "version": "0.1.0",
+  "publisher": "promptfix",
+  "license": "MIT",
+  "icon": "public/logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RajdeepKushwaha5/promptfix"
+  },
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "AI",
+    "Prompt Engineering",
+    "Copilot",
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "promptfix-sidebar",
+          "title": "PromptFix",
+          "icon": "public/logo.png"
+        }
+      ]
+    },
+    "views": {
+      "promptfix-sidebar": [
+        {
+          "type": "webview",
+          "id": "promptfix.chatView",
+          "name": "PromptFix"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "PromptFix",
+        "properties": {
+          "promptfix.selectedModel": {
+            "type": "string",
+            "enum": [
+              "openai",
+              "anthropic",
+              "gemini"
+            ],
+            "default": "openai",
+            "description": "Select the AI model to use for prompt improvement"
+          },
+          "promptfix.openaiApiKey": {
+            "type": "string",
+            "markdownDescription": "Your OpenAI API key. Get it from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)",
+            "default": "",
+            "description": "OpenAI API Key"
+          },
+          "promptfix.anthropicApiKey": {
+            "type": "string",
+            "markdownDescription": "Your Anthropic (Claude) API key. Get it from [https://console.anthropic.com/](https://console.anthropic.com/)",
+            "default": "",
+            "description": "Anthropic API Key"
+          },
+          "promptfix.geminiApiKey": {
+            "type": "string",
+            "markdownDescription": "Your Google Gemini API key. Get it from [https://makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey)",
+            "default": "",
+            "description": "Google Gemini API Key"
+          },
+          "promptfix.includeCodeContext": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include selected code or current file context in the improved prompt"
+          },
+          "promptfix.modelTemperature": {
+            "type": "number",
+            "default": 0.7,
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Temperature for AI model (0=deterministic, 2=creative)"
+          }
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "promptfix.improvePrompt",
+        "title": "PromptFix: Improve Prompt for AI",
+        "category": "PromptFix"
+      },
+      {
+        "command": "promptfix.openSettings",
+        "title": "PromptFix: Configure API Keys",
+        "category": "PromptFix"
+      },
+      {
+        "command": "promptfix.improveFromSelection",
+        "title": "PromptFix: Improve Selected Code Prompt",
+        "category": "PromptFix"
+      },
+      {
+        "command": "promptfix.focusChat",
+        "title": "PromptFix: Focus Chat",
+        "category": "PromptFix"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "promptfix.improvePrompt"
+        },
+        {
+          "command": "promptfix.openSettings"
+        },
+        {
+          "command": "promptfix.improveFromSelection",
+          "when": "editorHasSelection"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "promptfix.improveFromSelection",
+          "group": "1_modification",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.54.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
